@@ -1,0 +1,106 @@
+:root {
+    --primary-color: #ff758c;
+    --secondary-color: #ff7eb3;
+    --text-dark: #2d3436;
+}
+
+body {
+    background: #fff5f7;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: var(--text-dark);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Moving Background Elements */
+.circles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; margin: 0; padding: 0;
+}
+.circles li {
+    position: absolute; list-style: none; display: block;
+    background: rgba(255, 117, 140, 0.2);
+    animation: animate 25s linear infinite; bottom: -150px;
+}
+.circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+.circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+.circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+@keyframes animate {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top right, #ff7eb3 0%, #ffffff 60%);
+}
+
+.name-gradient {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-custom {
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-custom:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 117, 140, 0.3);
+    color: white;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    transition: transform 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-15px);
+}
+
+.icon-circle {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* Letter Section */
+.letter-box {
+    background: #fff;
+    max-width: 800px;
+    margin: auto;
+    border-radius: 30px;
+    position: relative;
+    border-left: 5px solid var(--primary-color);
+}
+
+.letter-content {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #555;
+}
+
+footer {
+    background: #fff;
+    border-top: 1px solid #eee;
+    font-weight: 300;
+}
